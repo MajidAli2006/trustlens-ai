@@ -1,0 +1,35 @@
+name: trustlens
+
+# Melos drives repo-wide tasks across the pub workspace members.
+# Run with: dart run melos <script>   (e.g. `dart run melos analyze`)
+
+scripts:
+  analyze:
+    description: Run `flutter analyze` across all packages.
+    exec: flutter analyze
+    packageFilters:
+      flutter: true
+
+  format:
+    description: Format all Dart code (fails on changes).
+    exec: dart format --set-exit-if-changed .
+
+  format-fix:
+    description: Format all Dart code in place.
+    exec: dart format .
+
+  test:
+    description: Run tests in every package that has a test/ directory.
+    exec: flutter test
+    packageFilters:
+      dirExists: test
+
+  test-coverage:
+    description: Run tests with coverage.
+    exec: flutter test --coverage
+    packageFilters:
+      dirExists: test
+
+  get:
+    description: Resolve dependencies for the whole workspace.
+    run: flutter pub get

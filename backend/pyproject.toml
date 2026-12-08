@@ -1,0 +1,38 @@
+[project]
+name = "trustlens-backend"
+version = "0.1.0"
+description = "TrustLens AI backend: explainable, deterministic fraud-signal analysis."
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# pycodestyle (E), Pyflakes (F), isort (I), pyupgrade (UP), flake8-bugbear (B),
+# comprehensions (C4), builtins shadowing (A), simplify (SIM).
+select = ["E", "F", "I", "UP", "B", "C4", "A", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests may shadow builtins and keep imports local to a test.
+"tests/*" = ["A003"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency-injection markers are called in argument defaults by
+# design; they are effectively immutable, so B008 does not apply to them.
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Header",
+    "fastapi.Query",
+    "fastapi.Path",
+    "fastapi.Body",
+    "fastapi.Cookie",
+    "fastapi.File",
+    "fastapi.Form",
+    "fastapi.Security",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

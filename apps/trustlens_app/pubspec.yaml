@@ -1,0 +1,63 @@
+name: trustlens_app
+description: >-
+  TrustLens AI — your second opinion before you trust, click, share or pay.
+  Explainable fraud detection and independent verification for individuals,
+  families and small businesses.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.7
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Workspace packages
+  core:
+    path: ../../packages/core
+  detection:
+    path: ../../packages/detection
+  design_system:
+    path: ../../packages/design_system
+
+  # State management
+  flutter_bloc: ^9.0.0
+  bloc: ^9.0.0
+  equatable: ^2.0.0
+
+  # Routing & DI
+  go_router: ^14.0.0
+  get_it: ^8.0.0
+
+  # Networking & utilities
+  dio: ^5.7.0
+  intl: ^0.20.0
+
+  # Local persistence (history survives restarts)
+  shared_preferences: ^2.3.0
+
+  # Image capture + QR decoding (cross-platform, deterministic, offline)
+  image_picker: ^1.1.2
+  image: ^4.3.0
+  zxing2: ^0.2.3
+
+  # On-device OCR for screenshots / letters (mobile only; isolated behind a
+  # conditional import so the web build never pulls in its dart:io dependency)
+  google_mlkit_text_recognition: ^0.16.0
+
+  # Live camera QR scanning (Android, iOS, macOS, web)
+  mobile_scanner: ^7.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.0
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

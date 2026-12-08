@@ -1,0 +1,44 @@
+# TrustLens AI — local backend stack.
+#
+# The API runs the deterministic engine fully in-process. With no database URL
+# it keeps data in memory; here it persists to a SQLite file on a named volume
+# so results survive a restart. Start it with:  docker compose up api
+#
+# PostgreSQL is provided as an optional profile for a multi-process deployment.
+# Enable it with:  docker compose --profile with-db up
+# It needs a sync driver (e.g. psycopg) added to requirements.txt and the
+# matching TRUSTLENS_DATABASE_URL below uncommented.
+services:
+  api:
+    build: .
+    image: trustlens-api:local
+    ports:
+      - "8000:8000"
+    environment:
+      TRUSTLENS_ENV: development
+      TRUSTLENS_CORS_ORIGINS: "http://localhost:8137,http://localhost:3000"
+      TRUSTLENS_DATABASE_URL: "sqlite:////data/trustlens.db"
+      # Swap SQLite for Postgres (requires the with-db profile and a sync driver):
+      # TRUSTLENS_DATABASE_URL: "postgresql+psycopg://trustlens:trustlens@db:5432/trustlens"
+      # Set a key to require X-API-Key on every data route:
+      # TRUSTLENS_API_KEY: "change-me-to-a-long-random-string"
+    volumes:
+      - trustlens_data:/data
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: trustlens
+      POSTGRES_PASSWORD: trustlens
+      POSTGRES_DB: trustlens
+    ports:
+      - "5432:5432"
+    volumes:
+      - trustlens_pgdata:/var/lib/postgresql/data
+    profiles:
+      - with-db
+
+volumes:
+  trustlens_data:
+  trustlens_pgdata:

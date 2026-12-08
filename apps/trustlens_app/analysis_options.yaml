@@ -1,0 +1,3 @@
+# Inherits the workspace-wide analyzer and lint configuration (strict typing,
+# directive ordering, quote style). See the repository-root analysis_options.yaml.
+include: ../../analysis_options.yaml

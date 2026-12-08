@@ -1,0 +1,22 @@
+# Shared analyzer configuration for the whole workspace. Every package includes
+# this file so the same strict type-safety and lint rules apply uniformly.
+#
+# Invoked by `flutter analyze` / `dart run melos analyze`.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  # Treat loose typing as an error, not a convenience. Implicit casts and
+  # dynamic inference are a common source of runtime surprises; forbidding them
+  # keeps the domain and wire-decoding layers honest.
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # Keep imports grouped and alphabetised.
+    - directives_ordering
+    # Prefer single quotes; double quotes stay allowed where the string itself
+    # contains an apostrophe.
+    - prefer_single_quotes
